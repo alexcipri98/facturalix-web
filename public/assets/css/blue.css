@@ -1,7 +1,5 @@
-/* ---------------- SECCIÓN AZUL ---------------- */
-
 .blue-benefits {
-  background: #0b5efe; /* azul vivo similar al diseño */
+  background: #0b5efe;
   color: #fff;
   padding: 80px 20px;
   text-align: center;
@@ -47,20 +45,48 @@
   margin-bottom: 10px;
 }
 
+/* ================================
+   📱 RESPONSIVE FIX
+================================ */
+
 /* Tablets */
 @media (max-width: 992px) {
+
+  .features-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .blue-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 24px;
   }
 }
 
 /* Móvil */
-@media (max-width: 600px) {
-  .blue-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  .blue-benefits {
+    padding: 60px 16px;
   }
 
-  .blue-benefits {
-    padding: 60px 20px;
+  .blue-title {
+    font-size: 24px;
+  }
+
+  .blue-subtitle {
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  .blue-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .blue-item h3 {
+    font-size: 18px;
+  }
+
+  .blue-item p {
+    font-size: 14px;
   }
 }
