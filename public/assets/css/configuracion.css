@@ -1,0 +1,126 @@
+/* Tarjetas generales */
+.config-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #e5e5e5;
+    margin-bottom: 28px;
+}
+
+.config-card h2 {
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+/* Layout formularios */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-grid .full {
+    grid-column: span 2;
+}
+
+label {
+    font-size: 14px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: #fafafa;
+}
+
+/* Botones */
+.btn-primary {
+    background: #1a4eff;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-light {
+    background: #f3f3f3;
+    border: 1px solid #ddd;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-danger {
+    background: #ffdddd;
+    border: 1px solid #ff9a9a;
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #d00;
+    cursor: pointer;
+}
+
+/* Plan */
+.plan-box {
+    display: flex;
+    justify-content: space-between;
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Método de pago */
+.payment-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fafafa;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+}
+
+.card-icon {
+    font-size: 22px;
+}
+
+/* Danger zone */
+.danger-card {
+    border: 1px solid #ffbcbc;
+    background: #fff7f7;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.danger-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-logout {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+  background: #f3f4f6;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-logout:hover {
+  background: #e5e7eb;
+}

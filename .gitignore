@@ -1,0 +1,83 @@
+# ===============================
+# Node / npm
+# ===============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===============================
+# Environment variables
+# ===============================
+.env
+.env.*
+!.env.example
+
+# ===============================
+# Prisma
+# ===============================
+prisma/migrations/**/migration.sql
+prisma/dev.db
+prisma/dev.db-journal
+
+# ===============================
+# Uploads / generated files
+# ===============================
+uploads/
+tmp/
+temp/
+
+# ===============================
+# Logs
+# ===============================
+logs/
+*.log
+
+# ===============================
+# OS / Editor
+# ===============================
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# JetBrains
+.idea/
+
+# ===============================
+# Build / dist (si añades build más adelante)
+# ===============================
+dist/
+build/
+
+# ===============================
+# Frontend helpers
+# ===============================
+.cache/
+.parcel-cache/
+
+# ===============================
+# PM2
+# ===============================
+.pm2/
+dump.pm2
+
+# ===============================
+# Certificates
+# ===============================
+*.pem
+*.key
+*.crt
+
+# ===============================
+# Coverage / tests
+# ===============================
+coverage/
+
+# ===============================
+# AWS / credentials
+# ===============================
+.aws/

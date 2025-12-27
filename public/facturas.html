@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facturas - Facturalix</title>
+
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/facturas.css">
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="assets/img/logoFacturalix.png" alt="Facturalix">
+    </div>
+
+    <nav class="sidebar-menu">
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="facturas.html" class="active">📄 Facturas</a>
+      <a href="informes.html">📁 Informes fiscales</a>
+      <a href="configuracion.html">⚙️ Configuración</a>
+    </nav>
+
+    <div class="sidebar-box">
+      <h4>Tu email de facturas:</h4>
+      <p>facturas@inbound.facturalix.com</p>
+      <br>
+      <span>Envía cualquier email con facturas adjuntas (PDF o imágenes).</span>
+      <br><br>
+      <span>Indícanos en el asunto del email si es un ingreso, con la palabra Ingreso, o si es un gasto, con la palabra Gasto.</span>
+      <br><br>
+      <span>Nuestro sistema procesará automáticamente los archivos.</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TITLE -->
+    <section class="page-header">
+      <div>
+        <h1>Facturas</h1>
+        <br>
+        <p>Gestiona todas tus facturas de ingresos y gastos</p>
+      </div>
+      <button class="upload-btn" id="uploadBtn">⬆ Subir factura</button>
+      <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filters-box">
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar por proveedor, número de factura...">
+        <button class="filter-btn">🔧 Filtros avanzados</button>
+        <button class="range-btn">📅 Rango de fechas</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-type="all">Todas</button>
+        <button class="tab" data-type="gasto">Gastos</button>
+        <button class="tab" data-type="ingreso">Ingresos</button>
+      </div>
+    </section>
+
+    <!-- TABLE -->
+    <section class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Número</th>
+            <th>Proveedor/Cliente</th>
+            <th>Fecha</th>
+            <th>Importe</th>
+            <th>IVA</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="invoiceTableBody">
+          <tr><td colspan="6" class="loading-text">Cargando facturas...</td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <footer class="dashboard-footer">
+      <div class="dashboard-footer-content">
+        <span>© 2025 Facturalix</span>
+        <span class="footer-links">
+          <a href="legal.html">Aviso legal</a>
+          ·
+          <a href="privacidad.html">Privacidad</a>
+          ·
+          <a href="terminos.html">Términos</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- MODAL DE EDICIÓN -->
+<div id="editModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h2>Editar factura</h2>
+    <form id="editForm">
+      <label>Número de factura</label>
+      <input type="text" id="editNumero" required>
+
+      <label>Proveedor/Cliente</label>
+      <input type="text" id="editProveedor">
+
+      <label>Importe (€)</label>
+      <input type="number" id="editImporte" step="0.01">
+
+      <label>IVA (%)</label>
+      <input type="text" id="editIVA">
+
+      <label>Tipo</label>
+      <select id="editTipo">
+        <option value="ingreso">Ingreso</option>
+        <option value="gasto">Gasto</option>
+      </select>
+
+      <div class="modal-buttons">
+        <button type="submit" class="save-btn">💾 Guardar cambios</button>
+        <button type="button" id="cancelEdit" class="cancel-btn">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL SUBIR FACTURA -->
+<div id="uploadModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h2>Subir factura</h2>
+
+    <label for="uploadTipo">Tipo de factura</label>
+    <select id="uploadTipo">
+      <option value="gasto">Gasto</option>
+      <option value="ingreso">Ingreso</option>
+    </select>
+
+    <div class="modal-buttons">
+      <button id="confirmUpload" class="save-btn">
+        Seleccionar archivo
+      </button>
+      <button id="cancelUpload" class="cancel-btn">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/protect.js"></script>
+<script src="assets/js/facturas.js"></script>
+</body>
+</html>

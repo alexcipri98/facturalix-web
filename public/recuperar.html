@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar contraseña</title>
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body>
+
+<section class="login-wrapper">
+  <div class="login-card">
+    <h1>Recuperar/Cambiar contraseña</h1>
+    <p class="subtitle">Introduce tu email y te enviaremos un enlace de recuperación.</p>
+
+    <form id="recoverForm">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="tu@email.com" required>
+
+      <p id="message" class="info-message" style="display:none;"></p>
+
+      <button class="btn-login" type="submit" id="recoverButton">
+        <span class="btn-text">Enviar enlace</span>
+        <span class="spinner" style="display:none;"></span>
+      </button>
+    </form>
+
+    <p class="bottom-text">
+      <a href="login.html" class="bottom-link">Volver al inicio de sesión</a>
+    </p>
+  </div>
+</section>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/recuperar.js"></script>
+  <footer class="marketing-footer">
+    <div class="container">
+      <p>© 2025 Facturalix</p>
+
+      <nav class="footer-links">
+        <a href="legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="terminos.html">Términos</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="mailto:soporte@facturalix.com">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
