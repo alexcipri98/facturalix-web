@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("recoverForm");
   const button = document.getElementById("recoverButton");
@@ -12,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     messageBox.style.display = "none";
 
     try {
-      const res = await fetch(`${API_URL}/auth/forgot-password`, {
+      const res = await apiFetch("/auth/forgot-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),

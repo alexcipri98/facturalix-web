@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("resetForm");
   const button = document.getElementById("resetButton");
@@ -30,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     button.querySelector(".btn-text").textContent = "⏳ Actualizando...";
 
     try {
-      const res = await fetch(`${API_URL}/auth/reset-password`, {
+      const res = await apiFetch("/auth/reset-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, password }),

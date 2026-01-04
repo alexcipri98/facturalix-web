@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("registerForm");
   const errorBox = document.getElementById("errorBox");
@@ -19,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_URL}/auth/register-free-trial`, {
+      const res = await apiFetch("/auth/register-free-trial", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password }),

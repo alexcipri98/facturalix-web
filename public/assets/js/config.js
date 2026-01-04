@@ -1,6 +1,6 @@
 // assets/js/config.js
 
-const ENV = "production";
+const ENV = "development"; // Cambiar a "production" en producción
 
 const CONFIG = {
   development: {
@@ -12,4 +12,4 @@ const CONFIG = {
 };
 
 // Definir globalmente
-window.API_URL = CONFIG[ENV].API_BASE_URL;
+export const API_URL = CONFIG[ENV].API_BASE_URL;

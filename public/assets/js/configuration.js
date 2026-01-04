@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch.js";
+
 document.addEventListener("DOMContentLoaded", async () => {
   const token = localStorage.getItem("authToken");
   const user = JSON.parse(localStorage.getItem("user"));
@@ -5,13 +7,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.warn("⚠️ Falta token o usuario en localStorage");
     return (window.location.href = "login.html");
   }
-
-  console.log("🧩 Usuario localStorage:", user);
-
-  const API_URL =
-    window.location.hostname.includes("facturalix.com")
-      ? "https://api.facturalix.com/api"
-      : "http://localhost:3001/api";
 
   // --- Referencias a los elementos del DOM ---
   const userEmail = document.getElementById("userEmail");
@@ -30,17 +25,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     userEmail.value = user.email || "";
 
     // Obtener info del cliente asociado
-    const res = await fetch(`${API_URL}/clients/${user.clientId}`, {
+    const client = await apiFetch("/clients/me", {
       headers: { Authorization: `Bearer ${token}` },
     });
-
-    console.log("🌐 Fetch:", `${API_URL}/clients/${user.clientId}`);
-    console.log("🔎 Estado HTTP:", res.status);
-
-    if (!res.ok) throw new Error(`Error al obtener cliente (${res.status})`);
-    const client = await res.json();
-
-    console.log("✅ Cliente cargado:", client);
 
     // Rellenar campos
     clientName.value = client.name || "";
@@ -117,8 +104,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         deleteAccountBtn.disabled = true;
         deleteAccountBtn.textContent = "⏳ Cerrando cuenta...";
 
-        const res = await fetch(
-          `${API_URL}/clients/${user.clientId}/close`,
+        const res = await apiFetch(
+          "/clients/me/close",
           {
             method: "POST",
             headers: {
@@ -126,11 +113,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             },
           }
         );
-
-        if (!res.ok) {
-          const error = await res.json();
-          throw new Error(error.error || "Error cerrando la cuenta");
-        }
 
         // 🧹 Limpiar sesión
         localStorage.removeItem("authToken");

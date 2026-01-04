@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch.js";
+
 document.addEventListener("DOMContentLoaded", async () => {
   const token = localStorage.getItem("authToken");
   const user = JSON.parse(localStorage.getItem("user"));
@@ -12,7 +14,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // 🔹 Estado de filtros
   let currentFilters = {
-    clientId: user?.id || null,
     tipo: null // puede ser "ingreso" o "gasto"
   };
 
@@ -47,40 +48,35 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ==========================================================
   // 🔹 Llamada a la API con filtros dinámicos
   // ==========================================================
-  async function fetchInvoices(filters, token) {
-    try {
-      let queryParams = [];
+async function fetchInvoices(filters) {
+  try {
+    let queryParams = [];
 
-      if (filters.clientId) queryParams.push(`clientId=${filters.clientId}`);
-      if (filters.tipo) queryParams.push(`tipo=${filters.tipo}`);
+    if (filters.tipo) queryParams.push(`tipo=${filters.tipo}`);
 
-      const queryString = queryParams.length ? `?${queryParams.join("&")}` : "";
-      const endpoint = `${API_URL}/invoices${queryString}`;
+    const queryString = queryParams.length
+      ? `?${queryParams.join("&")}`
+      : "";
 
-      const response = await fetch(endpoint, {
-        method: "GET",
-        headers: {
-          "Authorization": `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      });
+    const endpoint = `/invoices${queryString}`;
 
-      if (response.status === 401) {
-        localStorage.removeItem("authToken");
-        window.location.href = "login.html";
-        return [];
-      }
+    const data = await apiFetch(endpoint, {
+      method: "GET",
+    });
 
-      if (!response.ok) {
-        throw new Error(`Error HTTP ${response.status}`);
-      }
+    return data;
 
-      return await response.json();
-    } catch (error) {
-      console.error("Error al obtener facturas:", error);
+  } catch (error) {
+    if (error.status === 401) {
+      localStorage.removeItem("authToken");
+      window.location.href = "login.html";
       return [];
     }
+
+    console.error("Error al obtener facturas:", error);
+    return [];
   }
+}
 
   // ==========================================================
   // 🔹 Actualiza las métricas principales del dashboard

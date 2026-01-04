@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("loginForm");
   const emailInput = document.getElementById("email");
@@ -22,26 +24,13 @@ document.addEventListener("DOMContentLoaded", () => {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/auth/login`, {
+      const data = await apiFetch("/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ email, password }),
       });
-
-      if (!response.ok) {
-        if (response.status === 401) {
-          showError("Credenciales incorrectas. Intenta nuevamente.");
-        } else if (response.status === 400) {
-          showError("Formato inválido en la solicitud.");
-        } else {
-          showError("Error en el servidor. Intenta más tarde.");
-        }
-        return;
-      }
-
-      const data = await response.json();
 
       // Guardamos token y usuario
       localStorage.setItem("authToken", data.token);
@@ -56,8 +45,13 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.href = "dashboard.html";
       }
     } catch (error) {
-      console.error("Error al iniciar sesión:", error);
-      showError("No se pudo conectar con el servidor.");
+      if (error.status === 401) {
+        showError("Credenciales incorrectas. Intenta nuevamente.");
+      } else if (error.status === 400) {
+        showError("Formato inválido en la solicitud.");
+      } else {
+        showError("Error en el servidor. Intenta más tarde.");
+      }
     } finally {
       // 🔹 Desactivar estado "Cargando"
       setLoading(false);

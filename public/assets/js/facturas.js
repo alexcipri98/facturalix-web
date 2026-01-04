@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const token = localStorage.getItem("authToken");
   const user = JSON.parse(localStorage.getItem("user"));
@@ -24,11 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.location.href = "login.html";
     return;
   }
-
-  const API_URL =
-    window.location.hostname.includes("facturalix.com")
-      ? "https://api.facturalix.com/api"
-      : "http://localhost:3001/api";
 
   let currentFilter = { tipo: "all", search: "" };
   let editingInvoiceId = null;
@@ -97,24 +94,23 @@ document.addEventListener("DOMContentLoaded", () => {
     tableBody.innerHTML = `<tr><td colspan="6">Cargando facturas...</td></tr>`;
 
     try {
-      let query = `?clientId=${user.clientId}`;
+      let query = "";
       if (currentFilter.tipo !== "all") {
-        query += `&tipo=${currentFilter.tipo}`;
+        query = `?tipo=${currentFilter.tipo}`;
       }
 
-      const res = await fetch(`${API_URL}/invoices${query}`, {
+      const res = await apiFetch(`/invoices${query}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
+      renderTable(res);
+    } catch (err) {
       if (res.status === 401) {
         localStorage.clear();
         window.location.href = "login.html";
         return;
       }
 
-      const data = await res.json();
-      renderTable(data);
-    } catch (err) {
       console.error("Error cargando facturas:", err);
       tableBody.innerHTML = `<tr><td colspan="6">Error cargando facturas</td></tr>`;
     }
@@ -183,24 +179,24 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!id) return alert("Factura no válida.");
 
         try {
-          const res = await fetch(`${API_URL}/invoices/${id}/download`, {
+          const data = await apiFetch(`/invoices/${id}/download`, {
             headers: { Authorization: `Bearer ${token}` },
           });
 
-          if (!res.ok) {
-            alert("No se pudo generar el enlace de descarga.");
-            return;
-          }
-
-          const data = await res.json();
-          if (data.url) {
+          if (data?.url) {
             window.open(data.url, "_blank");
           } else {
             alert("No se pudo obtener el enlace de descarga.");
           }
+
         } catch (err) {
           console.error("Error descargando factura:", err);
-          alert("Error al descargar la factura.");
+
+          if (err.status === 404) {
+            alert("Factura no encontrada.");
+          } else {
+            alert("Error al descargar la factura.");
+          }
         }
       })
     );
@@ -213,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
       formData.append("clientEmail", user.email);
       formData.append("tipoFactura", selectedTipoFactura);
 
-      const res = await fetch(`${API_URL}/upload`, {
+      const data = await apiFetch("/upload", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -221,25 +217,27 @@ document.addEventListener("DOMContentLoaded", () => {
         body: formData,
       });
 
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.message || "Error subiendo factura");
-      }
-
       alert("Factura subida correctamente");
+
     } catch (err) {
       console.error("Error subiendo factura:", err);
-      alert("No se pudo subir la factura");
+
+      if (err.status === 400) {
+        alert("Archivo inválido o datos incorrectos.");
+      } else if (err.status === 401) {
+        alert("Sesión caducada. Vuelve a iniciar sesión.");
+      } else {
+        alert("No se pudo subir la factura.");
+      }
     }
   }
 
   async function openEditModal(id) {
     try {
-      const res = await fetch(`${API_URL}/invoices/${id}`, {
+      const inv = await apiFetch(`/invoices/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
-      const inv = await res.json();
       editingInvoiceId = id;
 
       document.getElementById("editNumero").value = inv.numeroFactura || "";
@@ -264,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     try {
-      await fetch(`${API_URL}/invoices/${id}`, {
+      await apiFetch(`/invoices/${id}`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -282,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function deleteInvoice(id) {
     try {
-      await fetch(`${API_URL}/invoices/${id}`, {
+      await apiFetch(`/invoices/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

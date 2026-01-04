@@ -1,3 +1,5 @@
+import { apiFetch } from "./apiFetch.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const token = localStorage.getItem("authToken");
   const user = JSON.parse(localStorage.getItem("user"));
@@ -53,17 +55,15 @@ function formatDateLocal(date) {
       from: startDate.value,
       to: endDate.value,
       tipo: tipoInforme.value !== "todos" ? tipoInforme.value : "",
-      clientId: user.id,
     });
 
     try {
-      const res = await fetch(`${API_URL}/informes/report?${params}`, {
+      const res = await apiFetch(`/informes/report?${params}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      console.log("📊 Informe cargado:", data);
     } catch (err) {
       console.error("Error al cargar informe:", err);
     }
@@ -80,7 +80,7 @@ function formatDateLocal(date) {
       btnExcel.disabled = true;
       btnExcel.textContent = "⏳ Generando...";
 
-      const res = await fetch(`${API_URL}/informes/export?${params}`, {
+      const res = await apiFetch(`/informes/export?${params}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -118,7 +118,7 @@ function formatDateLocal(date) {
       to: endDate.value,
     });
 
-    const endpoint = `${API_URL}/informes/export/guia-${modelo}`;
+    const endpoint = `/informes/export/guia-${modelo}`;
     const button = document.querySelector(`.template-card[data-template$="${modelo}"] .btn`);
 
     try {
@@ -127,7 +127,7 @@ function formatDateLocal(date) {
         button.textContent = "⏳ Generando...";
       }
 
-      const res = await fetch(`${endpoint}?${params}`, {
+      const res = await apiFetch(`${endpoint}?${params}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
