@@ -222,13 +222,29 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       console.error("Error subiendo factura:", err);
 
-      if (err.status === 400) {
-        alert("Archivo inválido o datos incorrectos.");
-      } else if (err.status === 401) {
-        alert("Sesión caducada. Vuelve a iniciar sesión.");
-      } else {
-        alert("No se pudo subir la factura.");
+      let backendError = null;
+
+      try {
+        backendError = JSON.parse(err.message);
+      } catch (_) {}
+
+      if (backendError?.error === "PLAN_LIMIT_REACHED") {
+        alert(
+          "Has alcanzado el límite de facturas del plan gratuito.\n" +
+          "Actualiza tu suscripción para continuar."
+        );
+        return;
       }
+
+      if (backendError?.error === "TRIAL_EXPIRED") {
+        alert(
+          "Tu periodo de prueba ha finalizado.\n" +
+          "Actualiza tu plan para seguir usando el servicio."
+        );
+        return;
+      }
+
+      alert("No se pudo subir la factura.");
     }
   }
 
