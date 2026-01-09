@@ -21,17 +21,11 @@ document.addEventListener("DOMContentLoaded", () => {
     setLoading(true);
 
     try {
-      const res = await apiFetch("/auth/register-free-trial", {
+      const data = await apiFetch("/auth/register-free-trial", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password }),
       });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "No se pudo crear la cuenta.");
-      }
 
       // Guardamos token y usuario en localStorage
       localStorage.setItem("authToken", data.token);
