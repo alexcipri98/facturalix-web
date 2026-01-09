@@ -14,15 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
     messageBox.style.display = "none";
 
     try {
-      const res = await apiFetch("/auth/forgot-password", {
+      const data = await apiFetch("/auth/forgot-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-
-      const data = await res.json();
-
-      if (!res.ok) throw new Error(data.error || "Error al enviar el email");
 
       messageBox.textContent = "✅ Revisa tu bandeja de entrada para continuar.";
       messageBox.style.color = "green";

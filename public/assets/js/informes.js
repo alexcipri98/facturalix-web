@@ -1,4 +1,5 @@
 import { apiFetch } from "./apiFetch.js";
+import { API_URL } from "./config.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const token = localStorage.getItem("authToken");
@@ -58,14 +59,11 @@ function formatDateLocal(date) {
     });
 
     try {
-      const res = await apiFetch(`/informes/report?${params}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+      const data = await apiFetch(`/informes/report?${params}`);
+      // aquí puedo usar data en un futuro si se necesita
     } catch (err) {
       console.error("Error al cargar informe:", err);
+      alert("No se pudo cargar el informe.");
     }
   }
 
@@ -80,20 +78,26 @@ function formatDateLocal(date) {
       btnExcel.disabled = true;
       btnExcel.textContent = "⏳ Generando...";
 
-      const res = await apiFetch(`/informes/export?${params}`, {
-        headers: { Authorization: `Bearer ${token}` },
+      const res = await fetch(`${API_URL}/informes/export?${params}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
 
-      if (res.status === 404) {
-        const err = await res.json();
-        alert(err.message || "No se encontraron facturas para exportar.");
-        return;
+      if (!res.ok) {
+        const text = await res.text();
+        let msg = "No se pudo generar el archivo";
+
+        try {
+          const parsed = JSON.parse(text);
+          msg = parsed.message || msg;
+        } catch {}
+
+        throw new Error(msg);
       }
 
-      if (!res.ok) throw new Error("No se pudo generar el archivo.");
-
       const blob = await res.blob();
-      const url = window.URL.createObjectURL(blob);
+      const url = URL.createObjectURL(blob);
 
       const link = document.createElement("a");
       link.href = url;
@@ -101,11 +105,11 @@ function formatDateLocal(date) {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      window.URL.revokeObjectURL(url);
+      URL.revokeObjectURL(url);
 
-    } catch (error) {
-      console.error("❌ Error al exportar:", error);
-      alert("No se pudo descargar el informe.");
+    } catch (err) {
+      console.error("❌ Error al exportar:", err);
+      alert(err.message);
     } finally {
       btnExcel.disabled = false;
       btnExcel.textContent = "⬇️ Descargar Excel";
@@ -119,7 +123,9 @@ function formatDateLocal(date) {
     });
 
     const endpoint = `/informes/export/guia-${modelo}`;
-    const button = document.querySelector(`.template-card[data-template$="${modelo}"] .btn`);
+    const button = document.querySelector(
+      `.template-card[data-template$="${modelo}"] .btn`
+    );
 
     try {
       if (button) {
@@ -127,24 +133,35 @@ function formatDateLocal(date) {
         button.textContent = "⏳ Generando...";
       }
 
-      const res = await apiFetch(`${endpoint}?${params}`, {
-        headers: { Authorization: `Bearer ${token}` },
+      const res = await fetch(`${API_URL}${endpoint}?${params}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
 
-      if (res.status === 404) {
-        const errorData = await res.json();
-        alert(errorData.message || "No se encontraron facturas en el período seleccionado.");
-        return;
-      }
+      if (!res.ok) {
+        let message = "No se pudo generar la guía fiscal.";
 
-      if (!res.ok) throw new Error("Error desconocido generando la guía fiscal.");
+        try {
+          const text = await res.text();
+          const parsed = JSON.parse(text);
+          message = parsed.message || message;
+        } catch {
+          // no es JSON → dejamos mensaje genérico
+        }
+
+        throw new Error(message);
+      }
 
       const blob = await res.blob();
       const url = window.URL.createObjectURL(blob);
 
       const link = document.createElement("a");
       link.href = url;
-      link.download = `guia_modelo_${modelo}_${new Date().toISOString().split("T")[0]}.pdf`;
+      link.download = `guia_modelo_${modelo}_${new Date()
+        .toISOString()
+        .split("T")[0]}.pdf`;
+
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -152,7 +169,7 @@ function formatDateLocal(date) {
 
     } catch (error) {
       console.error("❌ Error al descargar guía:", error);
-      alert("No se pudo generar la guía fiscal.");
+      alert(error.message || "No se pudo generar la guía fiscal.");
     } finally {
       if (button) {
         button.disabled = false;

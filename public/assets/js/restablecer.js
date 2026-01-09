@@ -38,9 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify({ token, password }),
       });
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Error al restablecer la contraseña.");
-
       messageBox.textContent = "✅ Contraseña actualizada correctamente. Ya puedes iniciar sesión.";
       messageBox.style.color = "green";
       form.reset();
