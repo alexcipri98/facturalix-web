@@ -1,6 +1,6 @@
 // assets/js/config.js
 
-const ENV = "development"; // Cambiar a "production" en producción
+const ENV = "production"; // Cambiar a "production" en producción
 
 const CONFIG = {
   development: {
