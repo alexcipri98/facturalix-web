@@ -8,6 +8,7 @@ Esta web incluye la **landing pública**, las páginas legales y de autenticaci�
 
 ## ✨ Qué incluye
 
+- cambio doro
 - Landing page de marketing
 - Registro y login de usuarios
 - Dashboard protegido
