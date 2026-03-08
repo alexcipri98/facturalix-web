@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,156 +20,158 @@
 
 <body>
 
-<div class="layout">
+    <div class="layout">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
 
-        <div class="sidebar-logo">
-            <img src="assets/img/logoFacturalix.png" alt="Facturalix">
-        </div>
-
-        <nav class="sidebar-menu">
-            <a href="dashboard.html">📊 Dashboard</a>
-            <a href="facturas.html">📄 Facturas</a>
-            <a href="informes.html">📁 Informes fiscales</a>
-            <a href="#" class="active">⚙️ Configuración</a>
-        </nav>
-
-        <div class="sidebar-box">
-            <h4>Tu email de facturas:</h4>
-            <p id="inboundEmail" class="highlight">cargando...</p>
-            <br>
-            <span>Envía cualquier email con facturas adjuntas (PDF o imágenes).</span>
-            <br><br>
-            <span>Indica en el asunto del email si es un ingreso, con la palabra <strong>"Ingreso"</strong>, o si es un gasto, con la palabra <strong>"Gasto"</strong>.</span>
-            <br><br>
-            <span>Nuestro sistema procesará automáticamente los archivos.</span>
-        </div>
-    </aside>
-
-    <!-- MAIN -->
-    <main class="main">
-
-        <!-- TITLE -->
-        <section class="page-header">
-            <div>
-                <h1>Configuración</h1>
-                <p>Consulta los datos básicos de tu cuenta y de tu empresa</p>
+            <div class="sidebar-logo">
+                <img src="assets/img/logoFacturalix.png" alt="Facturalix">
             </div>
-        </section>
 
-        <!-- Bloque 0 Cerrar sesión -->
-        <section class="config-card">
-            <h2>Cerrar sesión</h2>
-            <p class="subtitle">Finaliza tu sesión actual</p>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html">📊 Dashboard</a>
+                <a href="facturas.html">📄 Facturas</a>
+                <a href="informes.html">📁 Informes fiscales</a>
+                <a href="#" class="active">⚙️ Configuración</a>
+            </nav>
 
-            <div class="form-grid">
-                <div class="full">
-                    <button id="logoutBtn" class="btn-light">Cerrar sesión</button>
-                </div>
+            <div class="sidebar-box">
+                <h4>Tu email de facturas:</h4>
+                <p id="inboundEmail" class="highlight">cargando...</p>
+                <br>
+                <span>Envía desde tu email resgistrado en Facturalix tus facturas en PDF o imágenes.</span>
+                <br><br>
+                <span>Indica en el asunto del email si es un ingreso, con la palabra <strong>"Ingreso"</strong>, o si es
+                    un gasto, con la palabra <strong>"Gasto"</strong>.</span>
+                <br><br>
+                <span>Nuestro sistema procesará automáticamente los archivos.</span>
             </div>
-        </section>
+        </aside>
 
-        <!-- BLOQUE 1 – PERFIL DE USUARIO -->
-        <section class="config-card">
-            <h2>🧑 Perfil de usuario</h2>
-            <p class="subtitle">Datos con los que accedes a Facturalix</p>
+        <!-- MAIN -->
+        <main class="main">
 
-            <div class="form-grid">
-                <div class="full">
-                    <label for="userEmail">Email de acceso</label>
-                    <input type="email" id="userEmail" value="" readonly>
-                </div>
-
+            <!-- TITLE -->
+            <section class="page-header">
                 <div>
-                    <label>Contraseña</label>
-                    <a href="recuperar.html" class="link-inline">Cambiar contraseña</a>
+                    <h1>Configuración</h1>
+                    <p>Consulta los datos básicos de tu cuenta y de tu empresa</p>
                 </div>
-            </div>
-        </section>
+            </section>
 
+            <!-- Bloque 0 Cerrar sesión -->
+            <section class="config-card">
+                <h2>Cerrar sesión</h2>
+                <p class="subtitle">Finaliza tu sesión actual</p>
 
-        <!-- BLOQUE 2 – EMPRESA / CLIENT -->
-        <section class="config-card">
-            <h2>🏢 Datos de la empresa</h2>
-            <p class="subtitle">Información asociada a tu cuenta de cliente</p>
-
-            <div class="form-grid">
-                <div class="full">
-                    <label for="clientName">Nombre de la empresa</label>
-                    <input type="text" id="clientName" value="" readonly>
+                <div class="form-grid">
+                    <div class="full">
+                        <button id="logoutBtn" class="btn-light">Cerrar sesión</button>
+                    </div>
                 </div>
+            </section>
 
-                <div class="full">
-                    <label for="clientDomain">Dominio</label>
-                    <input type="text" id="clientDomain" value="" readonly>
+            <!-- BLOQUE 1 – PERFIL DE USUARIO -->
+            <section class="config-card">
+                <h2>🧑 Perfil de usuario</h2>
+                <p class="subtitle">Datos con los que accedes a Facturalix</p>
+
+                <div class="form-grid">
+                    <div class="full">
+                        <label for="userEmail">Email de acceso</label>
+                        <input type="email" id="userEmail" value="" readonly>
+                    </div>
+
+                    <div>
+                        <label>Contraseña</label>
+                        <a href="recuperar.html" class="link-inline">Cambiar contraseña</a>
+                    </div>
                 </div>
+            </section>
 
-                <div>
-                    <label for="clientEmail">Email de contacto</label>
-                    <input type="email" id="clientEmail" value="" readonly>
+
+            <!-- BLOQUE 2 – EMPRESA / CLIENT -->
+            <section class="config-card">
+                <h2>🏢 Datos de la empresa</h2>
+                <p class="subtitle">Información asociada a tu cuenta de cliente</p>
+
+                <div class="form-grid">
+                    <div class="full">
+                        <label for="clientName">Nombre de la empresa</label>
+                        <input type="text" id="clientName" value="" readonly>
+                    </div>
+
+                    <div class="full">
+                        <label for="clientDomain">Dominio</label>
+                        <input type="text" id="clientDomain" value="" readonly>
+                    </div>
+
+                    <div>
+                        <label for="clientEmail">Email de contacto</label>
+                        <input type="email" id="clientEmail" value="" readonly>
+                    </div>
+
+                    <div>
+                        <label for="clientAlias">Alias interno</label>
+                        <input type="text" id="clientAlias" value="" readonly>
+                    </div>
                 </div>
+            </section>
 
-                <div>
-                    <label for="clientAlias">Alias interno</label>
-                    <input type="text" id="clientAlias" value="" readonly>
+
+            <!-- BLOQUE 3 – PLAN Y FACTURACIÓN -->
+            <section class="config-card">
+                <h2>💳 Plan y facturación</h2>
+                <p class="subtitle">Estado de tu suscripción</p>
+
+                <div class="plan-box">
+                    <div>
+                        <strong id="planName">Plan gratuito</strong>
+                        <p id="planDescription">Cargando información de tu plan...</p>
+                        <p id="trialInfo" class="small-info"></p>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
 
-        <!-- BLOQUE 3 – PLAN Y FACTURACIÓN -->
-        <section class="config-card">
-            <h2>💳 Plan y facturación</h2>
-            <p class="subtitle">Estado de tu suscripción</p>
+            <!-- BLOQUE 4 – ZONA PELIGROSA -->
+            <section class="danger-card">
+                <h2>Zona peligrosa</h2>
+                <p>Acciones irreversibles en tu cuenta</p>
+                <br>
+                <div class="danger-row">
+                    <div>
+                        <strong>Cerrar cuenta</strong>
+                        <p>Eliminaría tu cuenta y todos tus datos de forma permanente.</p>
+                        <p class="small-info">
+                            (Si deseas cerrar tu cuenta, escríbenos a soporte@facturalix.com)
+                        </p>
+                    </div>
 
-            <div class="plan-box">
-                <div>
-                    <strong id="planName">Plan gratuito</strong>
-                    <p id="planDescription">Cargando información de tu plan...</p>
-                    <p id="trialInfo" class="small-info"></p>
+                    <button class="btn-danger" id="deleteAccountBtn">
+                        Cerrar cuenta definitivamente
+                    </button>
                 </div>
-            </div>
-        </section>
-
-
-        <!-- BLOQUE 4 – ZONA PELIGROSA -->
-        <section class="danger-card">
-            <h2>Zona peligrosa</h2>
-            <p>Acciones irreversibles en tu cuenta</p>
-            <br>
-            <div class="danger-row">
-                <div>
-                    <strong>Cerrar cuenta</strong>
-                    <p>Eliminaría tu cuenta y todos tus datos de forma permanente.</p>
-                    <p class="small-info">
-                        (Si deseas cerrar tu cuenta, escríbenos a soporte@facturalix.com)
-                    </p>
+            </section>
+            <footer class="dashboard-footer">
+                <div class="dashboard-footer-content">
+                    <span>© 2025 Facturalix</span>
+                    <span class="footer-links">
+                        <a href="legal.html">Aviso legal</a>
+                        ·
+                        <a href="privacidad.html">Privacidad</a>
+                        ·
+                        <a href="terminos.html">Términos</a>
+                    </span>
                 </div>
+            </footer>
+        </main>
 
-                <button class="btn-danger" id="deleteAccountBtn">
-                    Cerrar cuenta definitivamente
-                </button>
-            </div>
-        </section>
-        <footer class="dashboard-footer">
-            <div class="dashboard-footer-content">
-                <span>© 2025 Facturalix</span>
-                <span class="footer-links">
-                <a href="legal.html">Aviso legal</a>
-                ·
-                <a href="privacidad.html">Privacidad</a>
-                ·
-                <a href="terminos.html">Términos</a>
-                </span>
-            </div>
-        </footer>
-    </main>
+    </div>
 
-</div>
-
-<script type="module" src="assets/js/protect.js"></script>
-<script type="module" src="assets/js/configuration.js"></script>
+    <script type="module" src="assets/js/protect.js"></script>
+    <script type="module" src="assets/js/configuration.js"></script>
 </body>
+
 </html>

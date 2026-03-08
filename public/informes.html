@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,119 +19,121 @@
 </head>
 
 <body>
-<div class="layout">
+  <div class="layout">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="sidebar-logo">
-      <img src="assets/img/logoFacturalix.png" alt="Facturalix">
-    </div>
-
-    <nav class="sidebar-menu">
-      <a href="dashboard.html">📊 Dashboard</a>
-      <a href="facturas.html">📄 Facturas</a>
-      <a href="#" class="active">📁 Informes fiscales</a>
-      <a href="configuracion.html">⚙️ Configuración</a>
-    </nav>
-
-    <div class="sidebar-box">
-      <h4>Tu email de facturas:</h4>
-      <p>facturas@inbound.facturalix.com</p>
-      <br>
-      <span>Envía cualquier email con facturas adjuntas (PDF o imágenes).</span>
-      <br><br>
-      <span>Indícanos en el asunto del email si es un ingreso, con la palabra Ingreso, o si es un gasto, con la palabra Gasto.</span>
-      <br><br>
-      <span>Nuestro sistema procesará automáticamente los archivos.</span>
-    </div>
-  </aside>
-
-  <!-- MAIN -->
-  <main class="main">
-
-    <!-- TITLE -->
-    <section class="page-header">
-      <div>
-        <h1>Informes fiscales</h1>
-        <p>Genera informes listos para tu declaración fiscal</p>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/img/logoFacturalix.png" alt="Facturalix">
       </div>
-    </section>
 
-    <!-- BLOQUE GENERAR INFORME -->
-    <section class="block">
-      <h2>Generar informe personalizado</h2>
-      <p class="sub">Selecciona el periodo y el tipo de informe que necesitas</p>
+      <nav class="sidebar-menu">
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="facturas.html">📄 Facturas</a>
+        <a href="#" class="active">📁 Informes fiscales</a>
+        <a href="configuracion.html">⚙️ Configuración</a>
+      </nav>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label>Fecha desde</label>
-          <input type="date" id="startDate">
+      <div class="sidebar-box">
+        <h4>Tu email de facturas:</h4>
+        <p>facturas@inbound.facturalix.com</p>
+        <br>
+        <span>Envía desde tu email resgistrado en Facturalix tus facturas en PDF o imágenes.</span>
+        <br><br>
+        <span>Indícanos en el asunto del email si es un ingreso, con la palabra Ingreso, o si es un gasto, con la
+          palabra Gasto.</span>
+        <br><br>
+        <span>Nuestro sistema procesará automáticamente los archivos.</span>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- TITLE -->
+      <section class="page-header">
+        <div>
+          <h1>Informes fiscales</h1>
+          <p>Genera informes listos para tu declaración fiscal</p>
+        </div>
+      </section>
+
+      <!-- BLOQUE GENERAR INFORME -->
+      <section class="block">
+        <h2>Generar informe personalizado</h2>
+        <p class="sub">Selecciona el periodo y el tipo de informe que necesitas</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha desde</label>
+            <input type="date" id="startDate">
+          </div>
+
+          <div class="form-group">
+            <label>Fecha hasta</label>
+            <input type="date" id="endDate">
+          </div>
         </div>
 
         <div class="form-group">
-          <label>Fecha hasta</label>
-          <input type="date" id="endDate">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Tipo de informe</label>
-        <select id="tipoInforme">
-          <option value="">Selecciona el tipo de informe</option>
-          <option value="todos">Todos</option>
-          <option value="ingreso">Ingresos</option>
-          <option value="gasto">Gastos</option>
-        </select>
-      </div>
-
-      <div class="actions">
-        <button class="btn primary" id="btnExcel">⬇️ Descargar Excel</button>
-      </div>
-    </section>
-
-    <!-- BLOQUE PLANTILLAS -->
-    <section class="block">
-      <h2>Plantillas de informes</h2>
-      <p class="sub">Informes predefinidos para declaraciones comunes</p>
-
-      <div class="templates-grid">
-        <div class="template-card" data-template="iva">
-          <h3>📄 Declaración de IVA</h3>
-          <p>Guía para rellenar el modelo 303 trimestral</p>
-          <button class="btn small">⚙️ Generar</button>
+          <label>Tipo de informe</label>
+          <select id="tipoInforme">
+            <option value="">Selecciona el tipo de informe</option>
+            <option value="todos">Todos</option>
+            <option value="ingreso">Ingresos</option>
+            <option value="gasto">Gastos</option>
+          </select>
         </div>
 
-        <div class="template-card" data-template="irpf">
-          <h3>📄 Retenciones IRPF</h3>
-          <p>Informe de retenciones aplicadas (modelo 111)</p>
-          <button class="btn small">⚙️ Generar</button>
+        <div class="actions">
+          <button class="btn primary" id="btnExcel">⬇️ Descargar Excel</button>
         </div>
+      </section>
 
-        <div class="template-card" data-template="irpf-autonomos">
-          <h3>📄 Declaración IRPF Autónomos</h3>
-          <p>Guía para presentar el modelo 130 trimestral</p>
-          <button class="btn small">⚙️ Generar</button>
+      <!-- BLOQUE PLANTILLAS -->
+      <section class="block">
+        <h2>Plantillas de informes</h2>
+        <p class="sub">Informes predefinidos para declaraciones comunes</p>
+
+        <div class="templates-grid">
+          <div class="template-card" data-template="iva">
+            <h3>📄 Declaración de IVA</h3>
+            <p>Guía para rellenar el modelo 303 trimestral</p>
+            <button class="btn small">⚙️ Generar</button>
+          </div>
+
+          <div class="template-card" data-template="irpf">
+            <h3>📄 Retenciones IRPF</h3>
+            <p>Informe de retenciones aplicadas (modelo 111)</p>
+            <button class="btn small">⚙️ Generar</button>
+          </div>
+
+          <div class="template-card" data-template="irpf-autonomos">
+            <h3>📄 Declaración IRPF Autónomos</h3>
+            <p>Guía para presentar el modelo 130 trimestral</p>
+            <button class="btn small">⚙️ Generar</button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <footer class="dashboard-footer">
-      <div class="dashboard-footer-content">
-        <span>© 2025 Facturalix</span>
-        <span class="footer-links">
-          <a href="legal.html">Aviso legal</a>
-          ·
-          <a href="privacidad.html">Privacidad</a>
-          ·
-          <a href="terminos.html">Términos</a>
-        </span>
-      </div>
-    </footer>
+      <footer class="dashboard-footer">
+        <div class="dashboard-footer-content">
+          <span>© 2025 Facturalix</span>
+          <span class="footer-links">
+            <a href="legal.html">Aviso legal</a>
+            ·
+            <a href="privacidad.html">Privacidad</a>
+            ·
+            <a href="terminos.html">Términos</a>
+          </span>
+        </div>
+      </footer>
 
-  </main>
-</div>
+    </main>
+  </div>
 
-<script type="module" src="assets/js/protect.js"></script>
-<script type="module" src="assets/js/informes.js"></script>
+  <script type="module" src="assets/js/protect.js"></script>
+  <script type="module" src="assets/js/informes.js"></script>
 </body>
+
 </html>
